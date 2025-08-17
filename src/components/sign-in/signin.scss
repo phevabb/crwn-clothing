@@ -1,0 +1,139 @@
+// sign-in.scss
+
+$primary-color: #4361ee;
+$secondary-color: #3f37c9;
+$accent-color: #4cc9f0;
+$light-color: #f8f9fa;
+$dark-color: #212529;
+$error-color: #f72585;
+$success-color: #4ad66d;
+
+.sign-in {
+  max-width: 380px; // Slightly narrower
+  margin: 3rem auto;
+  padding: 2rem; // More balanced padding
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  left: -10px; // Shift slightly to the left
+
+  .title {
+    font-size: 1.7rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: $dark-color; // Simpler color instead of gradient
+    font-weight: 600;
+  }
+
+  .subtitle {
+    display: block;
+    text-align: center;
+    color: lighten($dark-color, 30%);
+    margin-bottom: 1.8rem;
+    font-size: 0.85rem;
+  }
+
+  .sign-in-form {
+    width: 100%;
+
+    .form-group {
+      margin-bottom: 1.3rem;
+      width: 100%;
+
+      label {
+        display: block;
+        margin-bottom: 0.3rem;
+        color: $dark-color;
+        font-weight: 500;
+        font-size: 0.8rem;
+      }
+
+      .form-input {
+        width: calc(100% - 2rem); // Account for padding
+        padding: 0.65rem 1rem;
+        border: 1px solid #e0e0e0; // Lighter border
+        border-radius: 6px;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
+        }
+      }
+    }
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: $primary-color;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+
+    &:hover {
+      background: darken($primary-color, 5%);
+    }
+  }
+
+  .additional-options {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem; // Better than using divider
+    font-size: 0.8rem;
+
+    a {
+      color: $primary-color;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    left: 0; // Remove shift on mobile
+    max-width: 90%;
+  }
+}
+
+.error-message {
+  background-color: #ffe6e6;
+  color: #d8000c;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;        // Light border for background
+  border-top: 2px solid #3498db; // Blue highlight
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px; // Optional spacing if text is next to spinner
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

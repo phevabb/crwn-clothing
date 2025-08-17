@@ -1,0 +1,108 @@
+
+to start:
+    npm start
+
+
+continue from: 08 Master Project_ Redux 1 - Part 03 / 136
+
+
+REDUX:
+TO UPDATE STATE, USE:
+_____________________________
+1. import the function name from the action:
+    import {setCurrentUser} from "../../redux/user/user.actions";
+
+2. DE-STRUCTURE:
+    const Header = ({ setCurrentUser })
+
+
+3. update data / state:
+    setCurrentUser(user)
+
+4. Dispatch and connect it:
+
+    const mapDispatchToProps = dispatch => ({
+        setCurrentUser: user => dispatch(setCurrentUser(user)),
+    });
+
+    export default connect(null, mapDispatchToProps)(Header);
+
+5. make sure to import connect:
+    import { connect } from 'react-redux';
+
+
+
+REDUX:
+TO USE / UTILIZE STATE / DATA: (PULL FORM BUTTON)
+_____________________________
+
+1. use mapStateToProps to retrieve from bottom:
+    const mapStateToProps = ({user: {currentUser}, cart:{hidden}})=> ({
+        currentUser,
+        hidden
+    });
+
+note: the above triggers root...  all retrieval
+    ({user: {currentUser}, cart:{hidden}})
+the snippet above means:
+
+
+1. go to root and find user and cart.
+root content:
+
+    export default combineReducers({
+        user: UserReducer,
+        cart: CartReducer
+    })
+
+3. user in  {user: {currentUser}  maps to user in root
+4. cart in cart:{hidden} maps to cart in root.
+
+5. root will send you to UserReducer to pick a state choice
+5a. content of UserReducer has these states:
+    const INITIAL_STATE = {
+        currentUser: null,
+    }
+5c. in this case i choose to use currentUser..
+that is the reason for this:
+    {user: {currentUser}
+
+
+6. root will send you to CartReducer to pick a state choice.
+6a. content of CartReducer:
+    const INITIAL_STATE = {
+        hidden : true,
+        cartItems: [],
+    }
+
+6c. in this case,  I chose to use hidden..
+that is the reason for this:
+    {cart: {hidden}
+
+
+
+
+/ utilization of
+state occurs at the root.. in this case you are saying
+I want to use the current state of the
+user as 'currentUser' and the current state of cart as
+hidden cart:
+    ({user: {currentUser}, cart:{hidden}})
+
+ dont worry, root understands, because use and cart can
+ be found in root_reducer
+
+2. use the {currentUser} and {hidden} this way at the top:
+    const Header = ({ currentUser, hidden }) => { ...
+
+3. dispatch and connect this way:
+
+    const mapStateToProps = ({user: {currentUser}, cart:{hidden}})=> ({
+        currentUser,
+        hidden
+    });
+
+    export default connect(mapStateToProps, null)(Header);
+
+
+4. { currentUser, hidden } are ready to be used.

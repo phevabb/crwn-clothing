@@ -1,0 +1,14 @@
+POST http://127.0.0.1:8000/api/v1/auth/signup
+content-type: application/json
+
+{
+  "email": "user212@g.com",
+  "password": "securepassword123",
+  "confirm_password": "securepassword123",
+  "gender": "Male",
+  "full_name": "Kwesi Ansah",
+ 
+  "date_of_birth": "2025-06-30"
+}
+
+
