@@ -3,7 +3,7 @@ to start:
     npm start
 
 
-continue from: 08 Master Project_ Redux 1 - Part 03 / 136
+continue from: 08 Master Project_ Redux 1 - Part 04 / 139
 
 
 REDUX:
